@@ -6,8 +6,14 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="CargarArchivoDeTexto" />
+        <module name="ID1CargarArchivoDeTexto" />
+        <module name="Interfaces" />
+        <module name="Main" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="CargarArchivoDeTexto" target="23" />
+      <module name="Filter" target="23" />
+    </bytecodeTargetLevel>
   </component>
 </project>

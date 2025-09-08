@@ -9,12 +9,5 @@
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>CargarArchivoDeTexto</artifactId>
-
-    <properties>
-        <maven.compiler.source>23</maven.compiler.source>
-        <maven.compiler.target>23</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
-
+    <artifactId>Interfaces</artifactId>
 </project>
