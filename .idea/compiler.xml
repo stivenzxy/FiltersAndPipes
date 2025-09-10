@@ -8,12 +8,14 @@
         <outputRelativeToContentRoot value="true" />
         <module name="ID1CargarArchivoDeTexto" />
         <module name="Interfaces" />
+        <module name="ID3FiltroDeImagenes" />
         <module name="Main" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="CargarArchivoDeTexto" target="23" />
       <module name="Filter" target="23" />
+      <module name="ID3FiltroImagenes" target="21" />
     </bytecodeTargetLevel>
   </component>
 </project>

@@ -1,0 +1,11 @@
+D:\Unillanos Workspace\Arq-Soft-Labs\FiltersAndPipes\ID3FiltroDeImagenes\src\main\java\ProcesamientoImagenesFilter\Enums\PerfilFiltro.java
+D:\Unillanos Workspace\Arq-Soft-Labs\FiltersAndPipes\ID3FiltroDeImagenes\src\main\java\ProcesamientoImagenesFilter\Factories\TransformacionFactory.java
+D:\Unillanos Workspace\Arq-Soft-Labs\FiltersAndPipes\ID3FiltroDeImagenes\src\main\java\ProcesamientoImagenesFilter\FiltroImagenes.java
+D:\Unillanos Workspace\Arq-Soft-Labs\FiltersAndPipes\ID3FiltroDeImagenes\src\main\java\ProcesamientoImagenesFilter\Interfaces\Transformacion.java
+D:\Unillanos Workspace\Arq-Soft-Labs\FiltersAndPipes\ID3FiltroDeImagenes\src\main\java\ProcesamientoImagenesFilter\Transformaciones\AjusteBrillo.java
+D:\Unillanos Workspace\Arq-Soft-Labs\FiltersAndPipes\ID3FiltroDeImagenes\src\main\java\ProcesamientoImagenesFilter\Transformaciones\EscalaGrises.java
+D:\Unillanos Workspace\Arq-Soft-Labs\FiltersAndPipes\ID3FiltroDeImagenes\src\main\java\ProcesamientoImagenesFilter\Transformaciones\ReducirSize.java
+D:\Unillanos Workspace\Arq-Soft-Labs\FiltersAndPipes\ID3FiltroDeImagenes\src\main\java\ProcesamientoImagenesFilter\Transformaciones\Rotacion180.java
+D:\Unillanos Workspace\Arq-Soft-Labs\FiltersAndPipes\ID3FiltroDeImagenes\src\main\java\ProcesamientoImagenesFilter\Transformaciones\Rotacion45.java
+D:\Unillanos Workspace\Arq-Soft-Labs\FiltersAndPipes\ID3FiltroDeImagenes\src\main\java\ProcesamientoImagenesFilter\Transformaciones\Rotacion90.java
+D:\Unillanos Workspace\Arq-Soft-Labs\FiltersAndPipes\ID3FiltroDeImagenes\src\main\java\ProcesamientoImagenesFilter\Utils\ValidadorFormatos.java

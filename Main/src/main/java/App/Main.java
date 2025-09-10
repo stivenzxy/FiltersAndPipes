@@ -9,7 +9,11 @@ public class Main {
         CargarArchivoDeTexto filtro = new CargarArchivoDeTexto();
 
         String ruta = "D:/ejemplo.txt";
-        String lineas = filtro.execute(ruta);
+        List<String> lineas = filtro.execute("D:/ejemplo.txt");
+
+        for (String linea : lineas) {
+            System.out.println(linea);
+        }
 
         System.out.println("Contenido cargado desde " + ruta + ":");
         System.out.println(lineas);

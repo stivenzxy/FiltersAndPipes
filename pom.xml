@@ -16,5 +16,6 @@
         <module>ID1CargarArchivoDeTexto</module>
         <module>Interfaces</module>
         <module>Main</module>
+        <module>ID3FiltroDeImagenes</module>
     </modules>
 </project>

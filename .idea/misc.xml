@@ -11,6 +11,7 @@
       <set>
         <option value="$PROJECT_DIR$/CargarArchivoDeTexto/pom.xml" />
         <option value="$PROJECT_DIR$/Filter/pom.xml" />
+        <option value="$PROJECT_DIR$/ID3FiltroImagenes/pom.xml" />
       </set>
     </option>
   </component>
