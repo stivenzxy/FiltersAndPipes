@@ -9,7 +9,9 @@
         <module name="ID1CargarArchivoDeTexto" />
         <module name="Interfaces" />
         <module name="ID3FiltroDeImagenes" />
+        <module name="ID4ConvertirArchivoBinarioABase64" />
         <module name="Main" />
+        <module name="ID2ConvertirArchivoTextoABinario" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
