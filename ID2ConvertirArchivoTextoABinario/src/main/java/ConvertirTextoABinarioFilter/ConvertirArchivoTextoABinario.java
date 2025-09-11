@@ -13,11 +13,26 @@ import java.util.List;
 
 public class ConvertirArchivoTextoABinario implements Filtro<String, List<String>> {
     @Override
-    public List<String> execute(String contenidoTexto) {
-        return convertLines(List.of(contenidoTexto));
+    public List<String> execute(String rutaArchivoOriginal) {
+        try {
+            Path pathOriginal = Paths.get(rutaArchivoOriginal);
+            if (!Files.exists(pathOriginal)) {
+                System.err.println("Error: El archivo no existe: " + rutaArchivoOriginal);
+                return new ArrayList<>();
+            }
+
+            List<String> lines = Files.readAllLines(pathOriginal, StandardCharsets.UTF_8);
+            String nombreArchivo = pathOriginal.getFileName().toString();
+
+            return convertLines(lines, nombreArchivo);
+
+        } catch (IOException e) {
+            System.err.println("Error al leer el archivo: " + e.getMessage());
+            return new ArrayList<>();
+        }
     }
 
-    public List<String> convertLines(List<String> lines) {
+    public List<String> convertLines(List<String> lines, String nombreArchivoOriginal) {
         List<String> resultados = new ArrayList<>();
         try {
             String baseDir = new File(
@@ -27,8 +42,14 @@ public class ConvertirArchivoTextoABinario implements Filtro<String, List<String
             Path outputDir = Paths.get(baseDir, "output", "ConvertirTextoABinario");
             Files.createDirectories(outputDir);
 
+            String nombreBase = nombreArchivoOriginal;
+            int dotIndex = nombreArchivoOriginal.lastIndexOf('.');
+            if (dotIndex != -1) {
+                nombreBase = nombreArchivoOriginal.substring(0, dotIndex);
+            }
+
             String timestamp = String.valueOf(Instant.now().toEpochMilli());
-            Path out = outputDir.resolve("texto_" + timestamp + ".bin");
+            Path out = outputDir.resolve(nombreBase + "_" + timestamp + ".bin");
 
             try (BufferedWriter writer = Files.newBufferedWriter(out, StandardCharsets.UTF_8)) {
                 for (String linea : lines) {
@@ -56,22 +77,26 @@ public class ConvertirArchivoTextoABinario implements Filtro<String, List<String
 
     public static void main(String[] args) {
         try {
-            BufferedReader br = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
-            List<String> stdinLines = new ArrayList<>();
-            String l;
-            while ((l = br.readLine()) != null) {
-                stdinLines.add(l);
+            String ruta = (args.length > 0)
+                    ? args[0]
+                    : new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8)).readLine();
+
+            if (ruta == null || ruta.trim().isEmpty()) {
+                System.err.println("No se proporcionó una ruta.");
+                System.exit(1);
             }
 
             ConvertirArchivoTextoABinario filtro = new ConvertirArchivoTextoABinario();
-            List<String> salida = filtro.convertLines(stdinLines);
+            List<String> salida = filtro.execute(ruta);
 
-            for (String s : salida) {
-                System.out.println(s);
+            if (!salida.isEmpty()) {
+                salida.forEach(System.out::println);
+            } else {
+                System.err.println("\nLa conversión falló.");
             }
 
         } catch (Exception ex) {
-            System.err.println("Error en ConvertirArchivoTextoABinario: " + ex.getMessage());
+            System.err.println("Error en la ejecución: " + ex.getMessage());
             System.exit(1);
         }
     }

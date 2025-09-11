@@ -1,12 +1,9 @@
 package ConvertirBinarioABase64Filter;
 
 import Filters.Filtro;
-import org.apache.commons.codec.binary.Base64;
+import java.util.Base64;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -20,32 +17,36 @@ public class ConvertirArchivoBinarioABase64 implements Filtro<String, List<Strin
     public List<String> execute(String archivoBinario) {
         List<String> resultados = new ArrayList<>();
         try {
-            Path binPath = Paths.get(archivoBinario);
-            if (!Files.exists(binPath)) {
-                throw new FileNotFoundException("No existe: " + binPath);
+            Path pathEntrada = Paths.get(archivoBinario);
+            if (!Files.exists(pathEntrada)) {
+                System.err.println("Error: El archivo no existe en la ruta: " + pathEntrada);
+                return resultados;
             }
 
-            String contenido = Files.readString(binPath, StandardCharsets.UTF_8);
-            String[] tokens = contenido.trim().split("\\s+");
-
-            byte[] bytes = new byte[tokens.length];
-            for (int i = 0; i < tokens.length; i++) {
-                bytes[i] = (byte) Integer.parseInt(tokens[i], 2);
-            }
-
-            String base64 = Base64.encodeBase64String(bytes);
+            byte[] bytes = Files.readAllBytes(pathEntrada);
+            String base64 = Base64.getEncoder().encodeToString(bytes);
 
             String baseDir = new File(
                     ConvertirArchivoBinarioABase64.class.getProtectionDomain()
                             .getCodeSource().getLocation().toURI()
             ).getParent();
+
             Path outputDir = Paths.get(baseDir, "output", "ConvertirBinarioABase64");
             Files.createDirectories(outputDir);
 
-            Path archivoB64 = outputDir.resolve(binPath.getFileName().toString().replace(".bin", ".b64"));
-            Files.writeString(archivoB64, base64, StandardCharsets.UTF_8);
+            String nombreOriginal = pathEntrada.getFileName().toString();
+            String nuevoNombre;
+            int dotIndex = nombreOriginal.lastIndexOf('.');
+            if (dotIndex != -1) {
+                nuevoNombre = nombreOriginal.substring(0, dotIndex) + ".b64";
+            } else {
+                nuevoNombre = nombreOriginal + ".b64";
+            }
 
-            resultados.add(archivoB64.toString());
+            Path pathSalida = outputDir.resolve(nuevoNombre);
+
+            Files.writeString(pathSalida, base64, StandardCharsets.UTF_8);
+            resultados.add(pathSalida.toString());
 
         } catch (Exception e) {
             System.err.println("Error en ConvertirBinarioABase64: " + e.getMessage());
@@ -59,13 +60,22 @@ public class ConvertirArchivoBinarioABase64 implements Filtro<String, List<Strin
                     ? args[0]
                     : new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8)).readLine();
 
+            if (ruta == null || ruta.trim().isEmpty()){
+                System.err.println("No se proporcionó una ruta (ConvertirBinarioABase64).");
+                System.exit(1);
+            }
+
             ConvertirArchivoBinarioABase64 filtro = new ConvertirArchivoBinarioABase64();
             List<String> salida = filtro.execute(ruta);
 
-            salida.forEach(System.out::println);
+            if (!salida.isEmpty()) {
+                salida.forEach(System.out::println);
+            } else {
+                System.err.println("\nLa conversión falló.");
+            }
 
         } catch (Exception ex) {
-            System.err.println("Error en ConvertirBinarioABase64: " + ex.getMessage());
+            System.err.println("Error fatal en la ejecución: " + ex.getMessage());
             System.exit(1);
         }
     }

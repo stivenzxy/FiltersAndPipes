@@ -19,5 +19,7 @@
         <module>ID3FiltroDeImagenes</module>
         <module>ID2ConvertirArchivoTextoABinario</module>
         <module>ID4ConvertirArchivoBinarioABase64</module>
+        <module>ID5ConvertirArchivoBase64ABinario</module>
+        <module>ID6EncriptarArchivoTextoSHA256</module>
     </modules>
 </project>

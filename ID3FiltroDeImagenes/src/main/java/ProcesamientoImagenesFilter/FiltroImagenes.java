@@ -24,51 +24,74 @@ public class FiltroImagenes implements Filtro<String, List<String>> {
             .getTransformations(PerfilFiltro.ESTANDAR);
 
     @Override
-    public List<String> execute(String inputDirectory) {
+    public List<String> execute(String input) {
         List<String> resultados = new ArrayList<>();
 
-        try (ExecutorService executor = Executors.newFixedThreadPool(
-                Runtime.getRuntime().availableProcessors())){
+        try {
+            String directorioDeImagenes;
+            Path inputPath = Paths.get(input);
 
-            File directorio = new File(inputDirectory);
-            if (!directorio.exists() || !directorio.isDirectory()) {
-                throw new IllegalArgumentException("El directorio no existe o es incorrecto: " + inputDirectory);
+            if (!Files.exists(inputPath)) {
+                throw new IllegalArgumentException("La ruta proporcionada no existe: " + input);
+            }
+            
+            if (Files.isDirectory(inputPath)) {
+                directorioDeImagenes = input;
+                
+            } else if (Files.isRegularFile(inputPath)) {
+                directorioDeImagenes = Files.readString(inputPath).trim();
+                
+            } else {
+                throw new IllegalArgumentException("La ruta no es ni un directorio ni un archivo válido: " + input);
             }
 
-            File[] imagenes = directorio.listFiles((dir, name) -> {
-                String ext = name.substring(name.lastIndexOf('.') + 1).toLowerCase();
-                return FORMATOS_SOPORTADOS.contains(ext);
-            });
+            try (ExecutorService executor = Executors.newFixedThreadPool(
+                    Runtime.getRuntime().availableProcessors())) {
 
-            if (imagenes == null || imagenes.length == 0) {
-                System.err.println("No se encontraron imagenes en el directorio especificado: " + inputDirectory);
-                return resultados;
+                File[] imagenes = getFiles(directorioDeImagenes);
+
+                if (imagenes == null || imagenes.length == 0) {
+                    System.err.println("No se encontraron imagenes en el directorio especificado: " + directorioDeImagenes);
+                    return resultados;
+                }
+
+                String directorioSalida = new File(FiltroImagenes.class
+                        .getProtectionDomain()
+                        .getCodeSource()
+                        .getLocation().toURI()).getParent();
+
+                Path outputDir = Paths.get(directorioSalida, "output", "FiltroImagenes");
+                Files.createDirectories(outputDir);
+
+                System.err.println("Generando resultados en: " + outputDir);
+
+                List<Future<List<String>>> futures = new ArrayList<>();
+                for (File img : imagenes) {
+                    futures.add(executor.submit(() -> procesarImagen(img, outputDir)));
+                }
+
+                for (Future<List<String>> f : futures) {
+                    resultados.addAll(f.get());
+                }
+
+                executor.shutdown();
             }
-
-            String directorioSalida = new File(FiltroImagenes.class
-                    .getProtectionDomain()
-                    .getCodeSource()
-                    .getLocation().toURI()).getParent();
-
-            Path outputDir = Paths.get(directorioSalida, "output", "FiltroImagenes");
-            Files.createDirectories(outputDir);
-
-            System.out.println("Generando resultados en: " + outputDir);
-
-            List<Future<List<String>>> futures = new ArrayList<>();
-            for (File img : imagenes) {
-                futures.add(executor.submit(() -> procesarImagen(img, outputDir)));
-            }
-
-            for (Future<List<String>> f : futures) {
-                resultados.addAll(f.get());
-            }
-
-            executor.shutdown();
         } catch (Exception e) {
             System.err.println("Error inesperado en FiltroImagenes: " + e.getMessage());
         }
         return resultados;
+    }
+
+    private static File[] getFiles(String directorioDeImagenes) {
+        File directorio = new File(directorioDeImagenes);
+        if (!directorio.exists() || !directorio.isDirectory()) {
+            throw new IllegalArgumentException("El directorio a procesar no existe o es incorrecto: " + directorioDeImagenes);
+        }
+
+        return directorio.listFiles((dir, name) -> {
+            String ext = name.substring(name.lastIndexOf('.') + 1).toLowerCase();
+            return FORMATOS_SOPORTADOS.contains(ext);
+        });
     }
 
     private List<String> procesarImagen(File archivoImagen, Path outputDir) {

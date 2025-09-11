@@ -14,7 +14,7 @@ public class CargarArchivoDeTexto implements Filtro<String, List<String>> {
 
     @Override
     public List<String> execute(String archivo) {
-        List<String> lineas = new ArrayList<>();
+        List<String> resultado = new ArrayList<>();
         try {
             File archivoOriginal = new File(archivo).getCanonicalFile();
             if (!archivoOriginal.exists()) {
@@ -32,17 +32,12 @@ public class CargarArchivoDeTexto implements Filtro<String, List<String>> {
             Path rutaCargue = outputDir.resolve(archivoOriginal.getName());
             Files.copy(archivoOriginal.toPath(), rutaCargue, StandardCopyOption.REPLACE_EXISTING);
 
-            try (BufferedReader br = new BufferedReader(new FileReader(rutaCargue.toFile()))) {
-                String linea;
-                while ((linea = br.readLine()) != null) {
-                    lineas.add(linea);
-                }
-            }
+            resultado.add(rutaCargue.toAbsolutePath().toString());
+            return resultado;
 
-            return lineas;
         } catch (Exception e) {
             System.err.println("Error al cargar archivo: " + e.getMessage());
-            return null;
+            return new ArrayList<>();
         }
     }
 
@@ -55,8 +50,10 @@ public class CargarArchivoDeTexto implements Filtro<String, List<String>> {
             CargarArchivoDeTexto filtro = new CargarArchivoDeTexto();
             List<String> salida = filtro.execute(ruta);
 
-            for (String linea : salida) {
-                System.out.println(linea);
+            if (salida != null && !salida.isEmpty()) {
+                salida.forEach(System.out::println);
+            } else {
+                System.err.println("\nError al cargar el archivo.");
             }
         } catch (Exception ex) {
             System.err.println("Error en CargarArchivoDeTexto: " + ex.getMessage());

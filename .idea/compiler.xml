@@ -6,12 +6,14 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="ID1CargarArchivoDeTexto" />
         <module name="Interfaces" />
         <module name="ID3FiltroDeImagenes" />
         <module name="ID4ConvertirArchivoBinarioABase64" />
-        <module name="Main" />
+        <module name="ID6EncriptarArchivoTextoSHA256" />
         <module name="ID2ConvertirArchivoTextoABinario" />
+        <module name="ID1CargarArchivoDeTexto" />
+        <module name="ID5ConvertirArchivoBase64ABinario" />
+        <module name="Main" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
