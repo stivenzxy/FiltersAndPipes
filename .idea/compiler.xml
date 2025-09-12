@@ -13,7 +13,9 @@
         <module name="ID2ConvertirArchivoTextoABinario" />
         <module name="ID1CargarArchivoDeTexto" />
         <module name="ID5ConvertirArchivoBase64ABinario" />
+        <module name="ID7BuscarPalabraEnArchivoTexto" />
         <module name="Main" />
+        <module name="Factories" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
