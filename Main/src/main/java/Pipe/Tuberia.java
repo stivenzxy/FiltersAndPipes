@@ -4,6 +4,7 @@ import Filters.Filtro;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 public class Tuberia {
     private final List<Filtro<String, List<String>>> filtros = new ArrayList<>();
@@ -13,24 +14,33 @@ public class Tuberia {
         return this;
     }
 
-    public List<String> ejecutarFlujo(String inputInicial) {
-        String entradaFiltro = inputInicial;
-        List<String> salidaFiltro = new ArrayList<>();
+    public List<String> ejecutarFlujo(String inputInicial, Consumer<String> logger) {
+        String entradaParaElFiltro = inputInicial;
+        List<String> salidaDelFiltro = new ArrayList<>();
 
-        for (Filtro<String, List<String>> filtro : filtros) {
-            System.out.println(">> Procesando Filtro: " + filtro.getClass().getSimpleName());
+        for (int i = 0; i < this.filtros.size(); i++) {
+            Filtro<String, List<String>> filtroActual = this.filtros.get(i);
 
-            salidaFiltro = filtro.execute(entradaFiltro);
+            // --- CAMBIO: Usa el logger en lugar de System.err ---
+            logger.accept(">> Ejecutando filtro: " + filtroActual.getClass().getSimpleName());
 
-            if (salidaFiltro == null || salidaFiltro.isEmpty()) {
-                System.err.println("! El filtro " + filtro.getClass().getSimpleName() + " no se ejecutó de manera correcta");
+            salidaDelFiltro = filtroActual.execute(entradaParaElFiltro);
+
+            if (salidaDelFiltro == null || salidaDelFiltro.isEmpty()) {
+                logger.accept("!! Filtro " + filtroActual.getClass().getSimpleName() + " no produjo resultados. Tubería detenida.");
                 return new ArrayList<>();
             }
 
-            entradaFiltro = salidaFiltro.getFirst();
+            // Reporta la salida de este filtro
+            logger.accept("   -> Salida: " + salidaDelFiltro.get(0));
+
+            // Prepara la entrada para el siguiente
+            if (i < filtros.size() - 1) { // Si no es el último filtro
+                entradaParaElFiltro = salidaDelFiltro.get(0);
+            }
         }
 
-        System.err.println(">> Tubería finalizada exitosamente.");
-        return salidaFiltro;
+        logger.accept(">> Tubería finalizada exitosamente.");
+        return salidaDelFiltro;
     }
 }

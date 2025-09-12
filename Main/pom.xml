@@ -14,37 +14,7 @@
     <dependencies>
         <dependency>
             <groupId>com.filtersAndPipes</groupId>
-            <artifactId>ID1CargarArchivoDeTexto</artifactId>
-            <version>1.0-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.filtersAndPipes</groupId>
-            <artifactId>ID2ConvertirArchivoTextoABinario</artifactId>
-            <version>1.0-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.filtersAndPipes</groupId>
-            <artifactId>ID6EncriptarArchivoTextoSHA256</artifactId>
-            <version>1.0-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.filtersAndPipes</groupId>
-            <artifactId>ID4ConvertirArchivoBinarioABase64</artifactId>
-            <version>1.0-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.filtersAndPipes</groupId>
-            <artifactId>ID5ConvertirArchivoBase64ABinario</artifactId>
-            <version>1.0-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.filtersAndPipes</groupId>
-            <artifactId>ID5ConvertirArchivoBase64ABinario</artifactId>
+            <artifactId>Factories</artifactId>
             <version>1.0-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>

@@ -97,6 +97,11 @@ public class FiltroImagenes implements Filtro<String, List<String>> {
     private List<String> procesarImagen(File archivoImagen, Path outputDir) {
         List<String> rutas = new ArrayList<>();
         try {
+            String nombreHilo = Thread.currentThread().getName();
+            System.err.println("[" + nombreHilo + "] ==> Procesando: " + archivoImagen.getName());
+
+            Thread.sleep(1000);
+
             BufferedImage original = ImageIO.read(archivoImagen);
             String nombreBase = archivoImagen.getName().replaceFirst("[.][^.]+$", "");
 
