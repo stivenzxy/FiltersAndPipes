@@ -22,6 +22,7 @@
         <module>ID5ConvertirArchivoBase64ABinario</module>
         <module>ID6EncriptarArchivoTextoSHA256</module>
         <module>ID7BuscarPalabraEnArchivoTexto</module>
+        <module>ID8ListarPalabrasFrecuenciaDeOcurrencia</module>
         <module>Factories</module>
     </modules>
 </project>

@@ -6,6 +6,7 @@ import ConvertirBase64ABinarioFilter.ConvertirArchivoBase64ABinario;
 import ConvertirBinarioABase64Filter.ConvertirArchivoBinarioABase64;
 import ConvertirTextoABinarioFilter.ConvertirArchivoTextoABinario;
 import EncriptarTextoSHA256Filter.EncriptarArchivoTextoSHA256;
+import FrecuenciaPalabrasFilter.ListarPalabrasFrecuenciaDeOcurrencia;
 import ProcesamientoImagenesFilter.FiltroImagenes;
 
 public class FiltroFactory {
@@ -37,5 +38,9 @@ public class FiltroFactory {
 
     public static BuscarPalabraEnArchivoTexto crearBuscadorDePalabra(String palabra) {
         return new BuscarPalabraEnArchivoTexto(palabra);
+    }
+
+    public static ListarPalabrasFrecuenciaDeOcurrencia crearBuscadorDeOcurrencia(String palabra) {
+        return new ListarPalabrasFrecuenciaDeOcurrencia();
     }
 }

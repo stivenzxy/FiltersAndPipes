@@ -21,7 +21,6 @@ public class Tuberia {
         for (int i = 0; i < this.filtros.size(); i++) {
             Filtro<String, List<String>> filtroActual = this.filtros.get(i);
 
-            // --- CAMBIO: Usa el logger en lugar de System.err ---
             logger.accept(">> Ejecutando filtro: " + filtroActual.getClass().getSimpleName());
 
             salidaDelFiltro = filtroActual.execute(entradaParaElFiltro);
@@ -31,11 +30,9 @@ public class Tuberia {
                 return new ArrayList<>();
             }
 
-            // Reporta la salida de este filtro
             logger.accept("   -> Salida: " + salidaDelFiltro.get(0));
 
-            // Prepara la entrada para el siguiente
-            if (i < filtros.size() - 1) { // Si no es el último filtro
+            if (i < filtros.size() - 1) {
                 entradaParaElFiltro = salidaDelFiltro.get(0);
             }
         }
